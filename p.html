@@ -1,0 +1,570 @@
+<!-- 
+  Name: Ramit Lakhanpal
+  Roll No: 2610992350
+  Subject: IWT Project
+  Topic: Tattoo Designs Website
+-->
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>InkSoul - Tattoo Designs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* sabse pehle sabka margin hataya */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0a0a0a;
+  color: white;
+}
+
+a {
+  text-decoration: none;
+  color: white;
+}
+
+/* header ka design */
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 18px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #000;
+  z-index: 100;
+}
+
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+}
+
+.logo span {
+  color: #ff3b3b;
+}
+
+.menu {
+  display: flex;
+  gap: 30px;
+}
+
+.menu a {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.menu a:hover {
+  color: #ff3b3b;
+}
+
+.mybtn {
+  background: #ff3b3b;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 14px;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+.three-line {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* hero section - sabse upar wala */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 120px 5% 60px;
+  background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.9)), url('https://picsum.photos/seed/tattoohero/1200/800');
+  background-size: cover;
+  background-position: center;
+}
+
+.hero h4 {
+  color: #ff3b3b;
+  letter-spacing: 4px;
+}
+
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 80px;
+  line-height: 0.9;
+}
+
+.hero h1 span {
+  color: #ff3b3b;
+}
+
+.hero p {
+  margin: 20px 0;
+  color: #ccc;
+  line-height: 1.7;
+  max-width: 600px;
+}
+
+.btn2 {
+  border: 1px solid white;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-weight: 600;
+  display: inline-block;
+  margin-left: 10px;
+  cursor: pointer;
+  background: transparent;
+  color: white;
+  font-size: 14px;
+}
+
+/* sections */
+.section {
+  padding: 80px 5%;
+}
+
+.section h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  text-align: center;
+}
+
+.section h2 span {
+  color: #ff3b3b;
+}
+
+.sub {
+  text-align: center;
+  color: #aaa;
+  margin-bottom: 40px;
+}
+
+.filter {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.filter button {
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: 1px solid #333;
+  background: #1a1a1a;
+  color: white;
+  cursor: pointer;
+}
+
+.filter button:hover {
+  background: #ff3b3b;
+}
+
+/* gallery - maine grid use ki hai */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: #151515;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.card img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  background: #222;
+  display: block;
+}
+
+.card-info {
+  padding: 18px;
+}
+
+.card-info p {
+  color: #aaa;
+  font-size: 13px;
+  margin: 8px 0;
+}
+
+.price {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price b {
+  color: #ff3b3b;
+}
+
+.price span {
+  background: #222;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* about wala part */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  background: #111;
+  border-radius: 20px;
+  padding: 40px;
+}
+
+.about img {
+  width: 100%;
+  border-radius: 18px;
+  height: 380px;
+  object-fit: cover;
+}
+
+.about h2 {
+  text-align: left;
+}
+
+.about ul {
+  list-style: none;
+  margin-top: 15px;
+}
+
+.about li {
+  margin: 10px 0;
+  color: #ccc;
+}
+
+/* artists wala part */
+.artists {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.artist {
+  background: #151515;
+  padding: 25px;
+  border-radius: 18px;
+  text-align: center;
+}
+
+.artist img {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ff3b3b;
+}
+
+.artist h3 {
+  margin: 12px 0 5px;
+}
+
+.artist p {
+  color: #aaa;
+  font-size: 13px;
+}
+
+/* booking form */
+.book {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  background: #ff3b3b;
+  border-radius: 20px;
+  padding: 40px;
+}
+
+.book h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 42px;
+  text-align: left;
+}
+
+.book p {
+  color: #ffe1e1;
+  margin: 10px 0;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+input,
+select,
+textarea {
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+  font-size: 14px;
+}
+
+form button {
+  background: black;
+  color: white;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* footer - copyright wala part */
+.myfooter {
+  background: #111;
+  text-align: center;
+  padding: 35px 20px;
+  border-top: 2px solid #ff3b3b;
+}
+
+.myfooter h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+  letter-spacing: 2px;
+}
+
+.myfooter h3 span {
+  color: #ff3b3b;
+}
+
+.myfooter p {
+  color: #aaa;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.myfooter a {
+  color: #aaa;
+  margin: 0 8px;
+  font-size: 13px;
+}
+
+/* mobile ke liye responsive - media query */
+@media(max-width: 900px) {
+  .gallery,
+  .artists {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about,
+  .book {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 60px;
+  }
+}
+
+@media(max-width: 600px) {
+  .menu {
+    display: none;
+  }
+
+  .three-line {
+    display: block;
+  }
+
+  .gallery,
+  .artists {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 48px;
+  }
+
+  .section h2 {
+    font-size: 36px;
+  }
+
+  .about,
+  .book {
+    padding: 25px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">INK<span>SOUL</span></div>
+  <div class="menu" id="myMenu">
+    <a href="#">HOME</a>
+    <a href="#designs">DESIGNS</a>
+    <a href="#about">ABOUT</a>
+    <a href="#artists">ARTISTS</a>
+  </div>
+  <button class="mybtn" onclick="goToBook()">Book Now</button>
+  <div class="three-line" onclick="document.getElementById('myMenu').style.display='flex'">☰</div>
+</div>
+
+<div class="hero">
+  <div>
+    <h4>• PREMIUM TATTOO STUDIO •</h4>
+    <h1>YOUR BODY,<br><span>YOUR STORY.</span></h1>
+    <p>Har tattoo ek kahani hoti hai. Humari team tumhari soch ko ek timeless art me badal degi. 100% Safe, Hygienic aur Custom Designs.</p>
+    <button class="mybtn" onclick="goToDesigns()">Explore Designs →</button>
+    <button class="btn2" onclick="goToBook()">Book Appointment</button>
+    <p style="margin-top:20px;font-size:13px">⭐ 4.9 Rating | 5000+ Happy Clients | 8 Years Experience</p>
+  </div>
+</div>
+
+<div class="section" id="designs">
+  <h2>LATEST <span>DESIGNS</span> - 12 DESIGNS</h2>
+  <p class="sub">Apne style ke hisaab se perfect tattoo chuno - Sab photos pakka khulengi</p>
+  <div class="filter">
+    <button>All</button>
+    <button>Minimal</button>
+    <button>Tribal</button>
+    <button>Realistic</button>
+    <button>Japanese</button>
+    <button>Animals</button>
+  </div>
+
+  <div class="gallery">
+    <div class="card">
+      <img src="https://picsum.photos/seed/tattoo1/600/400" alt="Minimal Tattoo">
+      <div class="card-info"><h3>Minimal Line Art</h3><p>Simple, clean aur classy - pehli baar walo ke liye best.</p><div class="price"><b>₹1,999 onwards</b><span>Minimal</span></div></div>
+    </div>
+    <div class="card">
+      <img src="https://picsum.photos/seed/tattoo2/600/400" alt="Tribal Tattoo">
+      <div class="card-info"><h3>Tribal Sleeve</h3><p>Bold black patterns, full arm coverage.</p><div class="price"><b>₹7,999 onwards</b><span>Tribal</span></div></div>
+    </div>
+    <div class="card">
+      <img src="https://picsum.photos/seed/tattoo3/600/400" alt="Portrait Tattoo">
+      <div class="card-info"><h3>Realistic Portrait</h3><p>Photo jaisa realistic tattoo, detail me master.</p><div class="price"><b>₹9,999 onwards</b><span>Realistic</span></div></div>
+    </div>
+    <div class="card">
+      <img src="https://picsum.photos/seed/tattoo4/600/400" alt="Dragon Tattoo">
+      <div class="card-info"><h3>Japanese Dragon</h3><p>Traditional Japanese art, power aur luck ka symbol.</p><div class="price"><b>₹12,999 onwards</b><span>Japanese</span></div></div>
+    </div>
+    <div class="card">
+      <img src="https://picsum.photos/seed/tattoo5/600/400" alt="Mandala Tattoo">
+      <div class="card-info"><h3>Geometric Mandala</h3><p>Perfect symmetry, spiritual vibe.</p><div class="price"><b>₹4,999 onwards</b><span>Mandala</span></div></div>
+    </div>
+    <div class="card">
+      <img src="https://picsum.photos/seed/tattoo6/600/400" alt="Wrist Tattoo">
+      <div class="card-info"><h3>Small Wrist Tattoo</h3><p>Cute aur chota, hidden ya visible - tumhari marzi.</p><div class="price"><b>₹999 onwards</b><span>Minimal</span></div></div>
+    </div>
+    <div class="card">
+      <img src="https://picsum.photos/seed/tattoo7/600/400" alt="Lion Tattoo">
+      <div class="card-info"><h3>Lion King Tattoo</h3><p>Power, courage aur royalty ka symbol. Boys me sabse zyada famous.</p><div class="price"><b>₹6,999 onwards</b><span>Animals</span></div></div>
+    </div>
+    <div class="card">
+      <img src="https://picsum.photos/seed/tattoo8/600/400" alt="Butterfly Tattoo">
+      <div class="card-info"><h3>Butterfly Tattoo</h3><p>Beautiful aur colourful, girls me sabse zyada popular design.</p><div class="price"><b>₹2,499 onwards</b><span>Minimal</span></div></div>
+    </div>
+    <div class="card">
+      <img src="https://picsum.photos/seed/tattoo9/600/400" alt="Rose Tattoo">
+      <div class="card-info"><h3>Rose & Name Tattoo</h3><p>Apne pyaar ya family ka naam rose ke saath. Evergreen design.</p><div class="price"><b>₹3,499 onwards</b><span>Realistic</span></div></div>
+    </div>
+    <div class="card">
+      <img src="https://picsum.photos/seed/tattoo10/600/400" alt="Skull Tattoo">
+      <div class="card-info"><h3>Skull Tattoo</h3><p>Bold aur dark look, fearless logo ke liye perfect.</p><div class="price"><b>₹5,999 onwards</b><span>Tribal</span></div></div>
+    </div>
+    <div class="card">
+      <img src="https://picsum.photos/seed/tattoo11/600/400" alt="Snake Tattoo">
+      <div class="card-info"><h3>Snake Tattoo</h3><p>Style aur attitude wala design, arm aur back ke liye best.</p><div class="price"><b>₹7,499 onwards</b><span>Japanese</span></div></div>
+    </div>
+    <div class="card">
+      <img src="https://picsum.photos/seed/tattoo12/600/400" alt="Angel Tattoo">
+      <div class="card-info"><h3>Angel Wings Tattoo</h3><p>Back pe bade wings, sabse premium aur detailed design.</p><div class="price"><b>₹14,999 onwards</b><span>Realistic</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="about">
+  <div class="about">
+    <img src="https://picsum.photos/seed/tattooabout/800/500" alt="Studio">
+    <div>
+      <h2>WHY <span>INKSOUL?</span></h2>
+      <p style="color:#aaa;margin-top:10px">Hum sirf tattoo nahi banate, hum yaadein banate hain.</p>
+      <ul>
+        <li>✓ 100% Sterilized & Single-use Needles</li>
+        <li>✓ Free Design Consultation</li>
+        <li>✓ Certified Professional Artists</li>
+        <li>✓ Aftercare Kit Free</li>
+        <li>✓ Pain-less Technique Available</li>
+      </ul>
+      <br><button class="mybtn" onclick="goToBook()">Book Free Consultation</button>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="artists">
+  <h2>OUR <span>ARTISTS</span></h2>
+  <p class="sub">India ke best tattoo artists</p>
+  <div class="artists">
+    <div class="artist"><img src="https://i.pravatar.cc/150?img=12"><h3>Arjun Mehta</h3><p>Realistic & Portrait Expert<br>8 Years Exp.</p></div>
+    <div class="artist"><img src="https://i.pravatar.cc/150?img=32"><h3>Priya Sharma</h3><p>Minimal & Mandala Expert<br>6 Years Exp.</p></div>
+    <div class="artist"><img src="https://i.pravatar.cc/150?img=53"><h3>Rohan Singh</h3><p>Tribal & Japanese Expert<br>10 Years Exp.</p></div>
+  </div>
+</div>
+
+<div class="section" id="bookForm">
+  <div class="book">
+    <div>
+      <h2>BOOK YOUR<br>APPOINTMENT</h2>
+      <p>Form bharo, hum 1 ghante me call karenge. Free consultation ke saath apna custom design banwao.</p>
+      <p>📍 Banur, Punjab<br>📞 +91 98765 43210<br>🕒 Mon - Sun: 11 AM - 9 PM</p>
+    </div>
+    <form onsubmit="alert('Thank You! Hum jald contact karenge.');return false;">
+      <input type="text" placeholder="Tumhara Naam" required>
+      <input type="tel" placeholder="Phone Number" required>
+      <select><option>Design Type Chuno</option><option>Minimal</option><option>Tribal</option><option>Realistic</option><option>Japanese</option><option>Mandala</option><option>Lion / Animals</option></select>
+      <textarea rows="3" placeholder="Apna Tattoo Idea Likho..."></textarea>
+      <button type="submit">Book Now →</button>
+    </form>
+  </div>
+</div>
+
+<div class="myfooter">
+  <h3>INK<span>SOUL</span> - TATTOO DESIGNS</h3>
+  <p>© 2026 InkSoul Tattoo Studio. All Rights Reserved.</p>
+  <p>Designed & Developed by - APNA NAAM YAHAN LIKH DE | IWT Project | Banur, Punjab</p>
+  <p style="margin-top:12px;">
+    <a href="#">Privacy Policy</a> |
+    <a href="#">Terms & Conditions</a> |
+    <a href="#">Contact Us</a>
+  </p>
+  <p style="font-size:11px; margin-top:10px;">This website is made for educational purpose only.</p>
+</div>
+
+<script>
+function goToBook(){
+  document.getElementById('bookForm').scrollIntoView({behavior:'smooth'});
+}
+function goToDesigns(){
+  document.getElementById('designs').scrollIntoView({behavior:'smooth'});
+}
+</script>
+
+</body>
+</html>
